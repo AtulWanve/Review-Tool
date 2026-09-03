@@ -900,9 +900,15 @@ def _log_file(file: str, action: str, summary: dict, gate_detail: str) -> None:
 
 def _print_file_result(action: str, summary: dict) -> None:
     for a in summary.get("applied", []):
-        print(c(f"  ✓ {a.get('summary', '(no description)')}", "green"))
+        if isinstance(a, dict):
+            print(c(f"  ✓ {a.get('summary', '(no description)')}", "green"))
+        else:
+            print(c(f"  ✓ {a}", "green"))
     for s in summary.get("skipped", []):
-        print(c(f"  - skipped: {s.get('reason', '')}", "grey"))
+        if isinstance(s, dict):
+            print(c(f"  - skipped: {s.get('reason', '')}", "grey"))
+        else:
+            print(c(f"  - skipped: {s}", "grey"))
     if not summary.get("applied") and not summary.get("skipped"):
         if summary.get("_no_summary"):
             print(c("  (agent returned no structured summary)", "grey"))
